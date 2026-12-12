@@ -48,15 +48,15 @@ OFFICIAL_SDK_CATALOG: list[dict[str, Any]] = [
     },
     {
         "id": "swift-android-sdk",
-        "name": "Official Swift SDK for Android (swiftlang/swift-android-sdk)",
+        "name": "Official Swift SDK for Android",
         "target": "android",
         "architectures": ["aarch64", "x86_64", "armv7"],
         "swift_version": "6.x",
-        "url": "https://github.com/swiftlang/swift-android-sdk",
+        "url": "https://www.swift.org/documentation/articles/swift-sdk-for-android-getting-started.html",
         "checksum_sha256": "",
         "install_method": "external-release-bundle",
         "license": "Apache-2.0 with Runtime Library Exception",
-        "notes": "Requires matching Swift toolchain and Android NDK r27d+. Pass an official release artifactbundle URL and --checksum to install.",
+        "notes": "Requires matching Swift toolchain and Android NDK r27d+. Pass an official release artifactbundle URL and --checksum to install (NOT_VERIFIED on this host).",
     },
     {
         "id": "swift-wasm-sdk",
@@ -68,7 +68,7 @@ OFFICIAL_SDK_CATALOG: list[dict[str, Any]] = [
         "checksum_sha256": "",
         "install_method": "external-release-bundle",
         "license": "Apache-2.0 with Runtime Library Exception",
-        "notes": "Requires matching Swift Wasm artifactbundle URL and --checksum matching the active Swift host version.",
+        "notes": "NOT_VERIFIED until real wasm32-unknown-wasi compilation and WASI runtime execution are demonstrated. Pass an official artifactbundle URL and --checksum matching the active Swift host version.",
     },
     {
         "id": "swift-windows-sdk",

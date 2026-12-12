@@ -1,0 +1,82 @@
+name: USR Linux CI & Regression Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  linux-regression:
+    name: Linux CLI, Swift 6.0.3 & Dashboard Regression
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Set up Swift 6.0.3
+        uses: swift-actions/setup-swift@v2
+        with:
+          swift-version: "6.0.3"
+
+      - name: Verify toolchain versions
+        run: |
+          python3 --version
+          node --version
+          swift --version
+
+      - name: Install Node dependencies & run TypeScript checks
+        run: |
+          npm install
+          npm run lint
+          npx tsx --test src/server/security.test.ts src/utils/usrHelpers.test.ts
+          npm run build
+
+      - name: Install standalone USR CLI
+        run: |
+          USR_INSTALL_DIR="$HOME/.local/bin" bash scripts/install-usr.sh
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Verify USR CLI health
+        run: |
+          usr --version
+          usr doctor
+          usr --json targets
+
+      - name: Run Python core, CLI, compiler & security regression suite
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Run native Swift XCTest suites & sample execution
+        run: |
+          usr test USRPlatformKit
+          usr test USRCoreShowcase
+          usr build USRCoreShowcase --target linux --profile size --run
+
+      - name: Verify unsupported cross-targets refuse cleanly
+        run: |
+          for target in android windows macos ios ipados wasm linux-static; do
+            if usr build USRCoreShowcase --target "$target"; then
+              echo "ERROR: Unverified target '$target' unexpectedly succeeded" >&2
+              exit 1
+            fi
+          done
+
+      - name: Verify deterministic release ZIP & SHA-256 checksum
+        run: |
+          python3 scripts/build-release-zip.py
+          (cd dist-release && sha256sum -c usr-release-v1.0.0.zip.sha256)

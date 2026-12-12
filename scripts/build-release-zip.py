@@ -34,8 +34,10 @@ def should_include(rel_path: Path) -> bool:
             return False
     if rel_path.name in EXCLUDE_FILES or rel_path.suffix in {".pyc", ".bc", ".o"}:
         return False
-    # Exclude ephemeral test projects under projects/
+    # Exclude ephemeral test projects under projects/ and pasted chat attachments
     if len(rel_path.parts) >= 2 and rel_path.parts[0] == "projects":
+        return False
+    if len(rel_path.parts) >= 3 and rel_path.parts[:3] == ("public", "assets", "aistudio"):
         return False
     return True
 
@@ -61,9 +63,12 @@ def build_release_zip() -> dict[str, object]:
             files_added.append(arcname)
 
     sha256 = hashlib.sha256(OUT_ZIP.read_bytes()).hexdigest()
+    sha256_file = OUT_DIR / "usr-release-v1.0.0.zip.sha256"
+    sha256_file.write_text(f"{sha256}  {OUT_ZIP.name}\n", encoding="utf-8")
     manifest = {
         "release": "usr-release-v1.0.0.zip",
         "path": str(OUT_ZIP),
+        "checksum_file": str(sha256_file),
         "file_count": len(files_added),
         "size_bytes": OUT_ZIP.stat().st_size,
         "sha256": sha256,
