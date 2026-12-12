@@ -1,0 +1,19 @@
+{
+  "name": "USR — Universal Swift Runtime (Swift 6 + Linux)",
+  "image": "swift:6.0.3-bookworm",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "22"
+    },
+    "ghcr.io/devcontainers/features/python:1": {
+      "version": "3.11"
+    }
+  },
+  "postCreateCommand": "bash scripts/install-usr.sh && npm install",
+  "forwardPorts": [3000],
+  "customizations": {
+    "vscode": {
+      "extensions": ["sswg.swift-lang", "ms-python.python"]
+    }
+  }
+}

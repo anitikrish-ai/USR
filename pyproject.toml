@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "universal-swift-runtime"
+version = "1.0.0"
+description = "USR — Universal Swift Runtime cross-platform Swift compilation, compatibility, and SDK orchestration CLI"
+readme = "README.md"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+usr = "usr_core.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["usr_core*"]

@@ -1,0 +1,6 @@
+{
+  "name": "AppleLegacyAuditSample",
+  "description": "Intentionally Apple-coupled SwiftUI/UIKit/Combine/CoreData fixture used to demonstrate accurate USR incompatibility detection and migration guidance.",
+  "default_profile": "dev",
+  "targets": ["macos", "ios", "linux", "android", "windows", "wasm"]
+}

@@ -1,0 +1,41 @@
+Apache License
+Version 2.0, January 2004
+http://www.apache.org/licenses/
+
+Copyright (c) 2026 Universal Swift Runtime (USR) Contributors
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+
+---
+
+UPSTREAM ATTRIBUTION & LICENSING NOTICE
+
+1. Swift & Swift Package Manager (https://github.com/swiftlang/swift,
+   https://github.com/swiftlang/swift-package-manager,
+   https://github.com/swiftlang/swift-android-sdk):
+   Licensed under the Apache License v2.0 with Runtime Library Exception.
+   USR orchestrates official upstream Swift toolchains without redistribution
+   or unauthorized modification.
+
+2. LLVM Project (https://github.com/swiftlang/llvm-project):
+   Licensed under the Apache License v2.0 with LLVM Exceptions.
+
+3. Apple Platform SDKs (macOS, iOS, iPadOS):
+   Apple SDKs and proprietary Apple frameworks (SwiftUI, UIKit, AppKit,
+   CoreData, CloudKit, Metal, StoreKit, HealthKit) are subject to the
+   Apple Xcode and Apple SDKs Agreement. USR never redistributes Apple SDKs
+   and requires a licensed macOS + Xcode host to build Apple targets.
+
+4. Android NDK & Microsoft Windows SDK:
+   Subject to their respective official licenses from Google LLC and
+   Microsoft Corporation.

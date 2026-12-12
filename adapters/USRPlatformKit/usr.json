@@ -1,0 +1,6 @@
+{
+  "name": "USRPlatformKit",
+  "description": "Portable Swift 6 platform adapter kit with OS detection, Foundation file utilities, and @_cdecl C ABI exports for Android JNI / Windows FFI.",
+  "default_profile": "release",
+  "targets": ["linux", "linux-static", "android", "windows", "macos", "ios", "ipados", "wasm"]
+}

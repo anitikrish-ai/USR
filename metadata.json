@@ -1,0 +1,6 @@
+{
+  "name": "USR — Universal Swift Runtime",
+  "description": "Cross-platform Swift compilation, compatibility analysis, SDK management, and runtime engineering ecosystem.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

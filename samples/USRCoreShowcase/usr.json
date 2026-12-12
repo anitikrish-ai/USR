@@ -1,0 +1,7 @@
+{
+  "name": "USRCoreShowcase",
+  "description": "Comprehensive Swift 6 showcase verifying functions, structs, classes, protocols, generics, closures, error handling, async/await, actors, Foundation, and file operations.",
+  "default_profile": "release",
+  "targets": ["linux", "linux-static", "android", "windows", "macos", "ios", "ipados", "wasm"],
+  "expected_output_contains": "USR_CORE_SHOWCASE_VERIFIED"
+}

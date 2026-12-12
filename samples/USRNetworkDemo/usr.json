@@ -1,0 +1,7 @@
+{
+  "name": "USRNetworkDemo",
+  "description": "Portable Foundation + FoundationNetworking URLRequest and async JSON codec sample with proper conditional compilation guards.",
+  "default_profile": "balanced",
+  "targets": ["linux", "windows", "macos", "ios", "ipados", "android"],
+  "expected_output_contains": "USR_NETWORK_DEMO_VERIFIED"
+}
