@@ -13,26 +13,41 @@ permissions:
 jobs:
   linux-regression:
     name: Linux CLI, Swift 6.0.3 & Dashboard Regression
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Python 3.12
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.12"
 
       - name: Set up Node.js 22
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: "22"
 
-      - name: Set up Swift 6.0.3
-        uses: swift-actions/setup-swift@v2
-        with:
-          swift-version: "6.0.3"
+      - name: Install official Swift 6.0.3 (Ubuntu 24.04, GPG-verified)
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends \
+            binutils gnupg2 libc6-dev libcurl4-openssl-dev libedit2 \
+            libgcc-13-dev libpython3-dev libsqlite3-0 libstdc++-13-dev \
+            libxml2-dev libz3-dev pkg-config tzdata unzip zlib1g-dev time
+
+          SWIFT_URL="https://download.swift.org/swift-6.0.3-release/ubuntu2404/swift-6.0.3-RELEASE/swift-6.0.3-RELEASE-ubuntu24.04.tar.gz"
+          curl -fSL "${SWIFT_URL}" -o /tmp/swift-6.0.3.tar.gz
+          curl -fSL "${SWIFT_URL}.sig" -o /tmp/swift-6.0.3.tar.gz.sig
+          curl -fSL "https://swift.org/keys/all-keys.asc" | gpg --import -
+          gpg --verify /tmp/swift-6.0.3.tar.gz.sig /tmp/swift-6.0.3.tar.gz
+
+          sudo mkdir -p /opt/swift-6.0.3
+          sudo tar -xzf /tmp/swift-6.0.3.tar.gz --strip-components=1 -C /opt/swift-6.0.3
+          rm -f /tmp/swift-6.0.3.tar.gz /tmp/swift-6.0.3.tar.gz.sig
+          echo "/opt/swift-6.0.3/usr/bin" >> "$GITHUB_PATH"
 
       - name: Verify toolchain versions
         run: |
